@@ -21,4 +21,8 @@ export class SeguimientoService {
   NuevoSeguimientoProductoEvidencia(request: SeguimientoProductoEvidenciaRequest): Observable<DefaultResponse> {
     return this.http.post<DefaultResponse>(`${this.baseUrl}Seguimentos/NuevoAdjuntos`, request);
   }
+
+  AdjuntosFacturas(request: SeguimientoProductoEvidenciaRequest): Observable<DefaultResponse> {
+    return this.http.post<DefaultResponse>(`${this.baseUrl}Seguimentos/AdjuntosFacturas`, request);
+  }
 }

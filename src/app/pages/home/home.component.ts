@@ -8,11 +8,15 @@ import { ReporteServicioService } from '../../services/reporte-servicio.service'
 import { ClienteVenta } from '../../models/requests/clientes/ReportCliente';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { LoadingService } from '../../services/loading.service';
+import { CommonModule } from '@angular/common';
+import { MatDialog } from '@angular/material/dialog';
+import { VerEvidenciaModalComponent } from '../components/ver-evidencia-modal/ver-evidencia-modal.component';
 
 @Component({
   selector: 'app-home',
   standalone: true,
   imports: [
+    CommonModule,
     NgChartsModule,
     MatTableModule,
     MatCardModule,
@@ -33,6 +37,8 @@ export class HomeComponent implements OnInit {
   terminado: number = 0;
   facturado: number = 0;
   pagado: number = 0;
+  facturasDataSource = new MatTableDataSource<any>([]);
+  facturasColumns: string[] = ['id', 'documentos', 'cliente', 'titulo'];
 
   // Charts
  barChartOptions: ChartOptions<'bar'> = {
@@ -79,6 +85,7 @@ export class HomeComponent implements OnInit {
   // Servicios
   private swalLoading = inject(LoadingService);
   reporteServicioService = inject(ReporteServicioService);
+  private dialog = inject(MatDialog);
 
   constructor() {}
 
@@ -90,6 +97,29 @@ export class HomeComponent implements OnInit {
       window.location.reload();
     }
     this.busquedaSeguimentoActivo('');
+    this.cargarReportesConFactura();
+  }
+
+  cargarReportesConFactura(): void {
+    this.reporteServicioService.ReporteConFactura().subscribe({
+      next: (response) => {
+        this.facturasDataSource.data = response.success ? (response.data ?? []) : [];
+      },
+      error: (err) => {
+        console.error('Error al cargar reportes con factura', err);
+      }
+    });
+  }
+
+  verDocumento(evidencia: any): void {
+    this.dialog.open(VerEvidenciaModalComponent, {
+      data: { id: 0, file: evidencia },
+      maxWidth: '90vh',
+      maxHeight: '90vh',
+      width: 'auto',
+      height: 'auto',
+      disableClose: false
+    });
   }
 
   busquedaSeguimentoActivo(busqueda: string, numeroPagina: number = 1, cantidadPorPagina: number = 100) {

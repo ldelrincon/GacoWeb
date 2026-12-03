@@ -144,6 +144,16 @@
             <mat-icon>add_circle</mat-icon>
             Agregar Seguimento
           </button>
+          <button
+            *ngIf="[4, 5, 11].includes(selectedValue)"
+            mat-flat-button
+            color="primary"
+            class="m-l-8"
+            (click)="openAgregarFacturaModal()"
+          >
+            <mat-icon>upload_file</mat-icon>
+            Agregar factura
+          </button>
         </div>
       </mat-card-header>
       <mat-divider></mat-divider>
@@ -238,9 +248,9 @@
                 }
               </div>
               <span class="mat-subtitle-1 f-s-14 lh-20 f-w-600 d-block m-t-16"
-                *ngIf="seg.evidencias.length > 0">Evidencias:</span>
+                  *ngIf="getEvidenciasPorEstatus(seg.evidencias, 1).length > 0">Evidencias:</span>
               <div class="d-block m-l-12">
-                @for(evid of seg.evidencias; track evid.id){
+                  @for(evid of getEvidenciasPorEstatus(seg.evidencias, 1); track evid.id){
                 <div class="d-flex align-items-center">
                   <a mat-mini-fab class="bg-light-primary text-primary shadow-none icon-27">
                     <i-tabler class="d-flex" name="photo"></i-tabler>
@@ -249,6 +259,21 @@
                     (click)="openVerEvidenciaModal(evid.id)" title="{{ evid.nombre }}">
                     {{ evid.nombre }}
                     <!-- {{ prod.ruta }} -->
+                  </a>
+                </div>
+                }
+              </div>
+              <span class="mat-subtitle-1 f-s-14 lh-20 f-w-600 d-block m-t-16"
+                *ngIf="getEvidenciasPorEstatus(seg.evidencias, 4).length > 0">Factura:</span>
+              <div class="d-block m-l-12">
+                @for(evid of getEvidenciasPorEstatus(seg.evidencias, 4); track evid.id){
+                <div class="d-flex align-items-center">
+                  <a mat-mini-fab class="bg-light-primary text-primary shadow-none icon-27">
+                    <i-tabler class="d-flex" name="receipt"></i-tabler>
+                  </a>
+                  <a class="text-primary text-decoration-none mat-body-1 m-l-12 f-s-10 pointer"
+                    (click)="openVerEvidenciaModal(evid.id)" title="{{ evid.nombre }}">
+                    {{ evid.nombre }}
                   </a>
                 </div>
                 }

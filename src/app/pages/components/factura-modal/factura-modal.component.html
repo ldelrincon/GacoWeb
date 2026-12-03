@@ -1,0 +1,48 @@
+<h2 mat-dialog-title>Agregar factura</h2>
+<mat-divider></mat-divider>
+<mat-dialog-content>
+  <form [formGroup]="facturaForm" class="factura-form">
+    <mat-form-field appearance="outline">
+      <mat-label>Nombre del documento</mat-label>
+      <input matInput formControlName="nombreDocumento" placeholder="Ej. Factura de servicio" />
+      <mat-error *ngIf="facturaForm.controls.nombreDocumento.hasError('required')">
+        El nombre del documento es obligatorio.
+      </mat-error>
+      <mat-error *ngIf="facturaForm.controls.nombreDocumento.hasError('maxlength')">
+        El nombre no puede exceder 150 caracteres.
+      </mat-error>
+      <mat-error *ngIf="facturaForm.controls.nombreDocumento.hasError('pattern')">
+        El nombre del documento no puede estar vacío.
+      </mat-error>
+    </mat-form-field>
+
+    <div class="documento-selector">
+      <input
+        #documentoInput
+        type="file"
+        hidden
+        (change)="onDocumentoSeleccionado($event)"
+      />
+      <button mat-stroked-button type="button" (click)="documentoInput.click()">
+        <mat-icon>upload_file</mat-icon>
+        Seleccionar documento
+      </button>
+      <span *ngIf="facturaForm.controls.documento.value as documento">
+        {{ documento.name }}
+      </span>
+      <div
+        class="error-message"
+        *ngIf="facturaForm.controls.documento.touched && facturaForm.controls.documento.hasError('required')"
+      >
+        Selecciona un documento.
+      </div>
+    </div>
+  </form>
+</mat-dialog-content>
+<mat-divider></mat-divider>
+<mat-dialog-actions align="end">
+  <button mat-button mat-dialog-close>Cancelar</button>
+  <button mat-flat-button color="primary" (click)="guardarFactura()">
+    Guardar factura
+  </button>
+</mat-dialog-actions>

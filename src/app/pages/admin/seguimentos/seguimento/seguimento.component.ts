@@ -18,6 +18,7 @@ import Swal from 'sweetalert2';
 import { CambiarEstatusEnSeguimentoRequest } from '../../../../models/requests/reporte-solicitud/CambiarEstatusEnSeguimentoRequest';
 import { CatalogosService } from '../../../../services/catalogos.service';
 import { VerEvidenciaModalComponent } from '../../../components/ver-evidencia-modal/ver-evidencia-modal.component';
+import { FacturaModalComponent } from '../../../components/factura-modal/factura-modal.component';
 
 @Component({
   selector: 'app-seguimento',
@@ -122,6 +123,12 @@ export class SeguimentoComponent {
     });
   }
 
+  getEvidenciasPorEstatus(evidencias: any[] | null | undefined, estatus: number): any[] {
+    return (evidencias ?? []).filter((evidencia) =>
+      Number(evidencia.idCatEstatus ?? evidencia.IdCatEstatus) === estatus
+    );
+  }
+
   fnCatalogoEstatus() {
     this.swalLoading.showLoading();
     this.catalogosService.ListaCatEstatus().subscribe({
@@ -159,6 +166,19 @@ export class SeguimentoComponent {
       //   this.IdReporteServicio = Number(this.route.snapshot.paramMap.get('id'));
       //   this.fnObtenerSeguimentos(this.IdReporteServicio);
       // }
+    });
+  }
+
+  openAgregarFacturaModal() {
+    const dialogRef = this.dialog.open(FacturaModalComponent, {
+      width: '500px',
+      data: { idReporteServicio: this.IdReporteServicio }
+    });
+
+    dialogRef.afterClosed().subscribe((facturaAgregada) => {
+      if (facturaAgregada && this.IdReporteServicio) {
+        this.fnObtenerSeguimentos(this.IdReporteServicio);
+      }
     });
   }
 

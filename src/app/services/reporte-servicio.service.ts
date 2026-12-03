@@ -70,6 +70,10 @@ export class ReporteServicioService {
     return this.http.post<DefaultResponse>(`${this.baseUrl}ReporteServicios/BusquedaSeguimentoActivoFiltros`, request);
   }
 
+  ReporteConFactura(): Observable<DefaultResponse> {
+    return this.http.get<DefaultResponse>(`${this.baseUrl}ReporteServicios/ReporteConFactura`);
+  }
+
   CambiarEstatusEnSeguimento(request: CambiarEstatusEnSeguimentoRequest): Observable<DefaultResponse> {
     return this.http.post<DefaultResponse>(`${this.baseUrl}ReporteServicios/CambiarEstatusEnSeguimento`, request);
   }

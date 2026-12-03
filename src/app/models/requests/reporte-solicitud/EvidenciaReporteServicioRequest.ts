@@ -1,6 +1,6 @@
 export interface EvidenciaReporteServicioRequest {
   nombre: string;
-  extencion: string;
+  extension: string;
   tamanio: number;
   base64: string;
 }

@@ -1,0 +1,19 @@
+.factura-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: min(420px, 70vw);
+  padding-top: 16px;
+}
+
+.documento-selector {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.error-message {
+  color: #b3261e;
+  font-size: 12px;
+}

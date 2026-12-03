@@ -107,6 +107,16 @@
             <th mat-header-cell *matHeaderCellDef>Id</th>
             <td mat-cell *matCellDef="let element">{{ element.id }}</td>
           </ng-container>
+          <!-- 'Facturas', -->
+          <ng-container matColumnDef="facturas">
+            <th mat-header-cell *matHeaderCellDef>Facturas</th>
+            <td mat-cell *matCellDef="let element">
+              <ng-container *ngIf="element.nombresEvidencias?.length; else sinFacturas">
+                <div *ngFor="let factura of element.nombresEvidencias">{{ factura }}</div>
+              </ng-container>
+              <ng-template #sinFacturas>-</ng-template>
+            </td>
+          </ng-container>
           <!-- 'CatSolicitud', -->
           <ng-container matColumnDef="catSolicitud">
             <th mat-header-cell *matHeaderCellDef>Solicitud</th>

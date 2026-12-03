@@ -48,6 +48,7 @@ const FILTROS_SEGUIMENTO_STORAGE_KEY = 'listaSeguimentos.filtrosAplicados';
 export class ListaSeguimentosComponent implements OnInit {
   displayedColumns: string[] = [
     'id',
+    'facturas',
     'catSolicitud',
     'cliente',
     'totalGasto',
@@ -290,12 +291,12 @@ export class ListaSeguimentosComponent implements OnInit {
     };
   }
 
-  private restaurarFecha(fecha: Date | undefined): Date | null {
+  private restaurarFecha(fecha: unknown): Date | null {
     if (!fecha) {
       return null;
     }
 
-    const fechaRestaurada = new Date(fecha);
+    const fechaRestaurada = fecha instanceof Date ? fecha : new Date(String(fecha));
     return Number.isNaN(fechaRestaurada.getTime()) ? null : fechaRestaurada;
   }
 
